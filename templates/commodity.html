@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ commodity.name }} ({{ commodity.category or 'Uncategorized' }})</h2>
+
+    <!-- Chart -->
+    <canvas id="priceChart" height="100"></canvas>
+
+    <!-- Price History -->
+    <h4 class="mt-4">Price History</h4>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Vendor</th>
+                <th>Location</th>
+                <th>Price (₦)</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in history %}
+            <tr>
+                <td>{{ h.vendor }}</td>
+                <td>{{ h.location }}</td>
+                <td>₦{{ "%.2f"|format(h.price) }}</td>
+                <td>{{ h.date_added }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Chart.js Script -->
+<script>
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: [{% for h in history %}"{{ h.date_added }}",{% endfor %}],
+            datasets: [{
+                label: 'Price (₦)',
+                data: [{% for h in history %}{{ h.price }},{% endfor %}],
+                borderColor: 'rgba(75,192,192,1)',
+                backgroundColor: 'rgba(75,192,192,0.2)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: false
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Latest Prices of Commodities</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Commodity</th>
+                <th>Vendor</th>
+                <th>Location</th>
+                <th>Price (₦)</th>
+                <th>Date Updated</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in prices %}
+            <tr>
+                <td>{{ p.commodity }}</td>
+                <td>{{ p.vendor }}</td>
+                <td>{{ p.location }}</td>
+                <td>₦{{ "%.2f"|format(p.price) }}</td>
+                <td>{{ p.date_added }}</td>
+                <td>
+                    <a href="{{ url_for('commodity_detail', commodity_id=p['commodity_id']) }}" 
+                       class="btn btn-sm btn-primary">View</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center">No prices available.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
